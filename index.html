@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>גיימזון | פורטל המשחקים שלך</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1b253b;
+      --surface-3: #222f4b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-2: #06b6d4;
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* סרגל ניווט עליון */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 25, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(6, 182, 212, 0.18));
+      border-color: rgba(124, 58, 237, 0.5);
+    }
+
+    /* מיכל ראשי והחלפת דפים */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* הירו בדף הבית */
+    .hero {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(19, 26, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 36px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-3);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, var(--success));
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      border-radius: 9px;
+    }
+
+    /* כותרות וגרידים */
+    .section-header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex-grow: 1;
+    }
+
+    /* דף משחקים - פילטרים וכרטיסי משחק */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-2);
+    }
+
+    .game-thumb {
+      height: 118px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(6, 182, 212, 0.18));
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    /* מודאל משחקים אמיתיים */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .play-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    canvas.game-canvas {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070b14;
+      touch-action: none;
+    }
+
+    .touch-pad {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 92px);
+      gap: 10px;
+      justify-content: center;
+      margin: 16px auto;
+    }
+
+    .ttt-cell {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 2.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .ttt-cell:hover:not(:disabled) {
+      border-color: var(--accent-2);
+      background: var(--surface-3);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 86px));
+      gap: 10px;
+      justify-content: center;
+      margin: 16px auto;
+    }
+
+    .memory-card {
+      height: 76px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.7rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .memory-card.revealed,
+    .memory-card.matched {
+      background: rgba(124, 58, 237, 0.25);
+      border-color: #a78bfa;
+    }
+
+    .reaction-box {
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+    }
+
+    /* משחק סימולטור חנות גיימינג */
+    .shop-sim-wrapper {
+      margin-top: 44px;
+      background: linear-gradient(180deg, rgba(19, 26, 42, 0.98), rgba(13, 18, 30, 0.98));
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .shop-sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shop-sim-top h2 {
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hud-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .hud-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hud-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hud-value.money {
+      color: #34d399;
+    }
+
+    .hud-value.rep {
+      color: #fbbf24;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .sim-panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .customer-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .customer-info strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .customer-info span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stock-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stock-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .stock-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stock-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .stock-badge.low {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .stock-badge.out {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+
+    .upgrade-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-log {
+      max-height: 170px;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .sim-log p {
+      margin-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+      padding-bottom: 5px;
+    }
+
+    .sim-log p:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    /* נתונים בדף אודות */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #a78bfa;
+    }
+
+    /* טופס צור קשר */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-container {
+        height: auto;
+        padding: 12px 16px;
+        flex-direction: column;
+      }
+      nav {
+        justify-content: center;
+      }
+      .hero {
+        padding: 36px 20px;
+      }
+      .shop-sim-wrapper {
+        padding: 18px;
+      }
+      .ttt-board {
+        grid-template-columns: repeat(3, 78px);
+      }
+      .ttt-cell {
+        width: 78px;
+        height: 78px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-badge">🎮</div>
+        <span>גיימזון</span>
+      </div>
+
+      <nav aria-label="ניווט ראשי">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">דף בית</button>
+        <button class="nav-btn" data-page="services" onclick="navigateTo('services')">מה אנחנו מציעים</button>
+        <button class="nav-btn" data-page="games" onclick="navigateTo('games')">משחקים</button>
+        <button class="nav-btn" data-page="about" onclick="navigateTo('about')">אודות</button>
+        <button class="nav-btn" data-page="contact" onclick="navigateTo('contact')">צור קשר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. דף בית -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <h1>העולם של המשחקים מתחיל <span>כאן</span></h1>
+        <p>
+          שחקו במגוון משחקים עם מכניקות שונות, נהלו חנות גיימינג וגלו אתגרים חדשים —
+          הכל בתוך קובץ HTML יחיד, ללא צורך בהתקנה.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigateTo('games')">למעבר למשחקים</button>
+          <button class="btn btn-secondary" onclick="navigateTo('services')">מה אנחנו מציעים</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>למה שחקנים בוחרים בנו?</h2>
+          <p>הצצה מהירה למה שמחכה לכם באתר</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🕹️</div>
+          <h3>מגוון מכניקות שונות</h3>
+          <p>נחש, פונג, זיכרון קלפים, התחמקות, פגיעה במטרות, רפלקסים ואיקס-עיגול — כל משחק מתנהג אחרת.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏪</div>
+          <h3>סימולטור חנות גיימינג</h3>
+          <p>מלאי, לקוחות, מוניטין ושדרוגים עם שמירה אוטומטית בדפדפן.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>קובץ אחד וקל לתחזוקה</h3>
+          <p>כל האתר והמשחקים מרוכזים בקובץ אחד נוח להרצה ולשינוי.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. מה אנחנו מציעים -->
+    <section id="page-services" class="page">
+      <div class="section-header">
+        <div>
+          <h2>מה אנחנו מציעים</h2>
+          <p>פתרונות וחוויות גיימינג לשחקנים בודדים, קבוצות וחברות</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🕹️</div>
+          <h3>ספריית משחקים מגוונת</h3>
+          <p>משחקי ארקייד, אסטרטגיה, זיכרון, מרוצים, רפלקסים וסימולציה בחלון פעיל.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏪</div>
+          <h3>ניהול חנות גיימינג</h3>
+          <p>סימולציה של קניית מלאי, מכירה ללקוחות, פתיחת שדרוגים והתקדמות בימי עסקים.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>תחרויות וטורנירים לקהילה</h3>
+          <p>ארגון אתגרי שיאים ותחרויות קבוצתיות עם חוקים ברורים.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>ימי גיבוש ואירועים מותאמים</h3>
+          <p>התאמת פעילויות משחק קלילות לצוותים, כיתות ואירועים.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3>תמיכה במחשב ובנייד</h3>
+          <p>שליטה במקלדת וגם בכפתורי מגע או לחיצה לנוחות בכל מכשיר.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>קהילה ומשוב</h3>
+          <p>טופס יצירת קשר להצעות משחקים, דיווח על באגים ופניות.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. דף משחקים + משחק חנות גיימינג משולב -->
+    <section id="page-games" class="page">
+      <div class="section-header">
+        <div>
+          <h2>המשחקים שלנו</h2>
+          <p>בחרו משחק לשחק בו בחלון הפעיל, או גללו לסימולטור חנות הגיימינג שלמטה</p>
+        </div>
+        <span class="tag" id="games-count-badge">18 משחקים בקטלוג</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="category-filters">
+          <button class="filter-btn active" data-category="all">הכל</button>
+          <button class="filter-btn" data-category="אקשן">אקשן</button>
+          <button class="filter-btn" data-category="אסטרטגיה">אסטרטגיה</button>
+          <button class="filter-btn" data-category="פאזל">פאזל</button>
+          <button class="filter-btn" data-category="סימולציה">סימולציה</button>
+          <button class="filter-btn" data-category="מרוצים">מרוצים</button>
+        </div>
+
+        <input
+          type="search"
+          id="game-search"
+          class="search-input"
+          placeholder="חיפוש משחק..."
+          aria-label="חיפוש משחק"
+        />
+      </div>
+
+      <div class="grid-3" id="games-grid"></div>
+
+      <!-- משחק סימולטור חנות גיימינג -->
+      <div id="gaming-shop-sim" class="shop-sim-wrapper">
+        <div class="shop-sim-top">
+          <div>
+            <h2>🏪 סימולטור חנות גיימינג</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">
+              נהלו מלאי, מכרו ציוד וקונסולות ללקוחות, שדרגו את החנות והפכו לאימפריית הגיימינג המובילה!
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="spawnCustomer(true)">+ זמן לקוח</button>
+            <button class="btn btn-secondary btn-sm" onclick="resetShopGame()">איפוס משחק</button>
+          </div>
+        </div>
+
+        <div class="hud-grid">
+          <div class="hud-box">
+            <div class="hud-label">קופת החנות</div>
+            <div class="hud-value money" id="sim-cash">₪1,500</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">מוניטין</div>
+            <div class="hud-value rep" id="sim-rep">★ 10</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">יום עסקים</div>
+            <div class="hud-value" id="sim-day">1</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">מכירות שהושלמו</div>
+            <div class="hud-value" id="sim-sales">0</div>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div>
+            <div class="sim-panel" style="margin-bottom: 18px;">
+              <h3>
+                <span>👥 לקוחות בחנות</span>
+                <span style="font-size: 0.82rem; color: var(--muted); font-weight: 500;" id="sim-cap-info">מקס׳ 3 לקוחות</span>
+              </h3>
+              <div id="customers-list"></div>
+            </div>
+
+            <div class="sim-panel">
+              <h3><span>📜 יומן פעילות</span></h3>
+              <div class="sim-log" id="sim-log"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sim-panel" style="margin-bottom: 18px;">
+              <h3><span>📦 מלאי והזמנת סחורה</span></h3>
+              <div id="inventory-list"></div>
+            </div>
+
+            <div class="sim-panel">
+              <h3><span>⚡ שדרוגי חנות</span></h3>
+              <div id="upgrades-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. אודות -->
+    <section id="page-about" class="page">
+      <div class="section-header">
+        <div>
+          <h2>אודות גיימזון</h2>
+          <p>הסיפור שלנו, החזון והאנשים שמאחורי הפלטפורמה</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>החזון שלנו</h3>
+          <p>
+            הקמנו את גיימזון מתוך אהבה למשחקים מהירים, נגישים ומהנים — שבהם לוחצים ומתחילים לשחק
+            מיד, בלי התקנות ובלי קבצים מיותרים.
+          </p>
+        </div>
+        <div class="card">
+          <h3>איך זה עובד</h3>
+          <p>
+            כל האתר בנוי כקובץ HTML יחיד עם החלפת תצוגה בין 5 עמודים, חיפוש וסינון משחקים,
+            מנועי משחק מגוונים בחלון ייעודי וסימולטור חנות גיימינג שמתעדכן בזמן אמת.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">18+</div>
+          <div>משחקים בקטלוג</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7</div>
+          <div>מכניקות משחק שונות</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">1</div>
+          <div>קובץ HTML יחיד</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">24/7</div>
+          <div>זמין לשחק בכל עת</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. צור קשר -->
+    <section id="page-contact" class="page">
+      <div class="section-header">
+        <div>
+          <h2>צור קשר</h2>
+          <p>יש לכם שאלה, הצעה למשחק או בקשה לשיתוף פעולה? נשמח לשמוע</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="name">שם מלא</label>
+              <input type="text" id="name" name="name" required placeholder="הכניסו את שמכם" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">כתובת אימייל</label>
+              <input type="email" id="email" name="email" required placeholder="name@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="topic">נושא הפנייה</label>
+              <select id="topic" name="topic">
+                <option value="כללי">שאלה כללית</option>
+                <option value="הצעת משחק">הצעה למשחק חדש</option>
+                <option value="טורנירים ואירועים">טורנירים ואירועים</option>
+                <option value="תמיכה טכנית">תמיכה טכנית</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">הודעה</label>
+              <textarea id="message" name="message" rows="4" required placeholder="כתבו כאן את ההודעה שלכם..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">שליחת הודעה</button>
+            <div id="form-status" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>פרטי התקשרות</h3>
+          <p style="margin-bottom: 18px;">
+            ניתן לפנות אלינו דרך הטופס או בערוצים הישירים הבאים:
+          </p>
+          <p><strong>אימייל:</strong> support@gamezone-example.co.il</p>
+          <p><strong>שעות מענה:</strong> א׳–ה׳, 09:00–18:00</p>
+          <p><strong>מיקום:</strong> תל אביב, ישראל</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- מודאל משחק פעיל -->
+  <div id="game-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="play-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="play-modal-title">שם המשחק</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeGameModal()">סגור ✕</button>
+      </div>
+      <p id="play-modal-controls" style="color: var(--muted); font-size: 0.9rem;"></p>
+
+      <div class="play-hud">
+        <span id="play-status">מצב: מוכן</span>
+        <span>ניקוד: <strong id="play-score" style="color: #34d399;">0</strong></span>
+        <span>שיא: <strong id="play-best" style="color: #fbbf24;">0</strong></span>
+      </div>
+
+      <div id="play-stage"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+        <button class="btn btn-primary btn-sm" onclick="restartCurrentPlayableGame()">התחל מחדש</button>
+        <span style="font-size: 0.84rem; color: var(--muted);" id="play-engine-label"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © <span id="year"></span> גיימזון — כל הזכויות שמורות.
+  </footer>
+
+  <script>
+    /* --- 18 משחקים עם מכניקות שונות --- */
+    const gamesData = [
+      {
+        id: "shop-sim",
+        title: "סימולטור חנות גיימינג",
+        category: "סימולציה",
+        rating: "5.0 ★",
+        icon: "🏪",
+        desc: "נהלו מלאי, מכרו ציוד וקונסולות ללקוחות ושדרגו את החנות למטה בדף!",
+        actionLabel: "שחק למטה",
+        onClick: "scrollToShopSim()"
+      },
+      { id: 1, title: "סייבר דריפט", category: "מרוצים", rating: "4.9 ★", icon: "🏎️", engine: "dodge", speedMult: 1.0, desc: "התחמקו ממכשולים במסלול מהיר ואספו נקודות." },
+      { id: 2, title: "ממלכת הכתר", category: "אסטרטגיה", rating: "4.8 ★", icon: "♟️", engine: "ttt", desc: "איקס-עיגול טקטי מול המחשב — נסו לנצח בשורה, טור או אלכסון." },
+      { id: 3, title: "קוביות הזמן", category: "פאזל", rating: "4.7 ★", icon: "🧩", engine: "memory", desc: "מצאו את כל זוגות הקלפים התואמים במינימום טעויות." },
+      { id: 4, title: "מגן הגלקסיה", category: "אקשן", rating: "4.8 ★", icon: "🚀", engine: "aim", targetRadius: 24, desc: "פגעו במטרות החלליות הזזות לפני שנגמר הזמן (20 שניות)." },
+      { id: 5, title: "מסלול הניצוצות", category: "פאזל", rating: "4.9 ★", icon: "⚡", engine: "snake", tickMs: 125, desc: "נווטו את נחש הניצוץ אל יעדי האנרגיה בלי להתנגש." },
+      { id: 6, title: "טורבו הרים", category: "מרוצים", rating: "4.7 ★", icon: "🏔️", engine: "pong", ballSpeed: 4.3, desc: "משחק פונג מהיר: החזירו את הכדור עם המחבט ואל תפספסו!" },
+      { id: 7, title: "צייד הצללים", category: "אקשן", rating: "4.9 ★", icon: "🥷", engine: "reaction", desc: "חכו לאור הירוק ולחצו מיד — בדקו את זמן התגובה שלכם!" },
+      { id: 8, title: "אימפריית הנמל", category: "סימולציה", rating: "4.8 ★", icon: "⚓", engine: "memory", desc: "התאימו בין סמלי המטען והנמל על הלוח." },
+      { id: 9, title: "מפקד החזית", category: "אסטרטגיה", rating: "4.7 ★", icon: "🛡️", engine: "pong", ballSpeed: 4.8, desc: "הגנו על קו ההגנה שלכם מול כדור שמתאושש מכל פגיעה." },
+      { id: 10, title: "סוד המגדל", category: "פאזל", rating: "4.8 ★", icon: "🗼", engine: "snake", tickMs: 140, desc: "אספו סמלים והאריכו את המסלול בתוך המגדל." },
+      { id: 11, title: "זירת הקרב הארקייד", category: "אקשן", rating: "4.6 ★", icon: "💥", engine: "dodge", speedMult: 1.25, desc: "זירה צפופה ומהירה יותר — התחמקו מפגיעות!" },
+      { id: 12, title: "אדריכל העיר", category: "סימולציה", rating: "4.9 ★", icon: "🏙️", engine: "aim", targetRadius: 30, desc: "לחצו על מוקדי הפיתוח של העיר לפני שהזמן נגמר." },
+      { id: 13, title: "ליגת האספלט", category: "מרוצים", rating: "4.8 ★", icon: "🏁", engine: "dodge", speedMult: 1.4, desc: "מירוץ אספלט בקצב גבוה עם מכשולים מתקדמים." },
+      { id: 14, title: "ממלכת הקלפים", category: "אסטרטגיה", rating: "4.8 ★", icon: "🃏", engine: "memory", desc: "איתור זוגות קלפים בחשיבה וזיכרון חד." },
+      { id: 15, title: "מאסטר הסודוקו והמספרים", category: "פאזל", rating: "4.7 ★", icon: "🔢", engine: "reaction", desc: "מבחן מיקוד ורפלקס: הגיבו בדיוק ברגע הנכון." },
+      { id: 16, title: "חדר בריחה דיגיטלי", category: "פאזל", rating: "4.9 ★", icon: "🔐", engine: "ttt", desc: "נצחו את המחשב באיקס-עיגול כדי לפתוח את הדלת." },
+      { id: 17, title: "שף הפוד-טראק", category: "סימולציה", rating: "4.7 ★", icon: "🍔", engine: "aim", targetRadius: 27, desc: "הכינו ומסרו הזמנות במהירות לפני שנגמר הזמן." }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page").forEach((page) => {
+        page.classList.remove("active");
+      });
+
+      const targetPage = document.getElementById(`page-${pageId}`);
+      if (targetPage) {
+        targetPage.classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToShopSim() {
+      const el = document.getElementById("gaming-shop-sim");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("games-grid");
+      const q = searchQuery.trim();
+      const filtered = gamesData.filter((game) => {
+        const matchesCat = activeCategory === "all" || game.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          game.title.includes(q) ||
+          game.desc.includes(q) ||
+          game.category.includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById("games-count-badge").textContent =
+        `מוצגים ${filtered.length} מתוך ${gamesData.length} משחקים`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card"><p>לא נמצאו משחקים התואמים לחיפוש או לסינון.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((game) => {
+          const btnHandler = game.onClick ? game.onClick : `openPlayableGame('${game.title}')`;
+          const btnText = game.actionLabel || "שחק עכשיו";
+          return `
+            <article class="card">
+              <div class="game-thumb">${game.icon}</div>
+              <span class="tag">${game.category}</span>
+              <h3 style="margin-top: 10px;">${game.title}</h3>
+              <p>${game.desc}</p>
+              <div class="game-meta">
+                <span>${game.rating}</span>
+                <button class="btn btn-primary" style="padding: 8px 14px; font-size: 0.88rem;" onclick="${btnHandler}">${btnText}</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /* --- מנוע משחקים מגוון במודאל --- */
+    let activeGameObj = null;
+    let gameLoopId = null;
+    let gameIntervalId = null;
+    let gameTimeoutId = null;
+    let currentScore = 0;
+    const bestScores = {};
+
+    function setScore(val) {
+      currentScore = val;
+      document.getElementById("play-score").textContent = String(currentScore);
+      const key = activeGameObj ? activeGameObj.id : "default";
+      if (!bestScores[key] || currentScore > bestScores[key]) {
+        bestScores[key] = currentScore;
+      }
+      document.getElementById("play-best").textContent = String(bestScores[key]);
+    }
+
+    function stopActiveEngine() {
+      if (gameLoopId) cancelAnimationFrame(gameLoopId);
+      if (gameIntervalId) clearInterval(gameIntervalId);
+      if (gameTimeoutId) clearTimeout(gameTimeoutId);
+      gameLoopId = null;
+      gameIntervalId = null;
+      gameTimeoutId = null;
+      window.removeEventListener("keydown", handleEngineKeyDown);
+      if (activeKeyUpHandler) {
+        window.removeEventListener("keyup", activeKeyUpHandler);
+        activeKeyUpHandler = null;
+      }
+      activeKeyDownHandler = null;
+    }
+
+    let activeKeyDownHandler = null;
+    let activeKeyUpHandler = null;
+    function handleEngineKeyDown(e) {
+      if (activeKeyDownHandler) activeKeyDownHandler(e);
+    }
+
+    function openPlayableGame(title) {
+      const game = gamesData.find((g) => g.title === title);
+      if (!game || !game.engine) return;
+      activeGameObj = game;
+
+      document.getElementById("play-modal-title").textContent = `${game.icon} ${game.title}`;
+      document.getElementById("play-best").textContent = String(bestScores[game.id] || 0);
+      document.getElementById("game-modal").classList.add("open");
+
+      restartCurrentPlayableGame();
+    }
+
+    function closeGameModal() {
+      stopActiveEngine();
+      document.getElementById("game-modal").classList.remove("open");
+    }
+
+    function restartCurrentPlayableGame() {
+      if (!activeGameObj) return;
+      stopActiveEngine();
+      setScore(0);
+
+      const stage = document.getElementById("play-stage");
+      const controlsEl = document.getElementById("play-modal-controls");
+      const engineLabel = document.getElementById("play-engine-label");
+
+      if (activeGameObj.engine === "snake") {
+        controlsEl.textContent = "שליטה: חצים במקלדת או כפתורים למטה. אספו נקודות ירוקות!";
+        engineLabel.textContent = "מכניקה: נחש";
+        startSnakeEngine(stage, activeGameObj.tickMs || 130);
+      } else if (activeGameObj.engine === "dodge") {
+        controlsEl.textContent = "שליטה: חץ ימינה / שמאלה או כפתורים למטה. התחמקו ממכשולים!";
+        engineLabel.textContent = "מכניקה: התחמקות ומרוץ";
+        startDodgeEngine(stage, activeGameObj.speedMult || 1.0);
+      } else if (activeGameObj.engine === "aim") {
+        controlsEl.textContent = "שליטה: לחצו/הקישו על העיגולים הזוהרים כמה שיותר פעמים ב-20 שניות!";
+        engineLabel.textContent = "מכניקה: פגיעה במטרות";
+        startAimEngine(stage, activeGameObj.targetRadius || 26);
+      } else if (activeGameObj.engine === "ttt") {
+        controlsEl.textContent = "שליטה: לחצו על משבצת. אתם (X) מול המחשב (O).";
+        engineLabel.textContent = "מכניקה: איקס-עיגול";
+        startTicTacToeEngine(stage);
+      } else if (activeGameObj.engine === "memory") {
+        controlsEl.textContent = "שליטה: הפכו שני קלפים בכל תור ומצאו את כל הזוגות התואמים!";
+        engineLabel.textContent = "מכניקה: זיכרון קלפים";
+        startMemoryEngine(stage);
+      } else if (activeGameObj.engine === "pong") {
+        controlsEl.textContent = "שליטה: חץ ימינה / שמאלה או כפתורים למטה. החזירו את הכדור!";
+        engineLabel.textContent = "מכניקה: פונג והחזרה";
+        startPongEngine(stage, activeGameObj.ballSpeed || 4.3);
+      } else if (activeGameObj.engine === "reaction") {
+        controlsEl.textContent = "שליטה: חכו שהתיבה תהפוך לירוקה ואז לחצו מהר! (אל תלחצו מוקדם)";
+        engineLabel.textContent = "מכניקה: זמן תגובה";
+        startReactionEngine(stage);
+      }
+    }
+
+    /* 1. נחש */
+    function startSnakeEngine(stage, tickMs) {
+      stage.innerHTML = `
+        <canvas id="snake-canvas" class="game-canvas" width="420" height="320"></canvas>
+        <div class="touch-pad">
+          <button class="btn btn-secondary btn-sm" id="sn-up">▲</button>
+          <button class="btn btn-secondary btn-sm" id="sn-down">▼</button>
+          <button class="btn btn-secondary btn-sm" id="sn-left">◀</button>
+          <button class="btn btn-secondary btn-sm" id="sn-right">▶</button>
+        </div>
+      `;
+      const canvas = document.getElementById("snake-canvas");
+      const ctx = canvas.getContext("2d");
+      const size = 20;
+      const cols = canvas.width / size;
+      const rows = canvas.height / size;
+
+      let snake = [{ x: 8, y: 8 }];
+      let dir = { x: 1, y: 0 };
+      let nextDir = { x: 1, y: 0 };
+      let food = spawnFood();
+      let alive = true;
+
+      function spawnFood() {
+        return { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
+      }
+
+      function setDirection(nx, ny) {
+        if (nx === -dir.x && ny === -dir.y) return;
+        nextDir = { x: nx, y: ny };
+      }
+
+      activeKeyDownHandler = (e) => {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) e.preventDefault();
+        if (e.key === "ArrowUp") setDirection(0, -1);
+        if (e.key === "ArrowDown") setDirection(0, 1);
+        if (e.key === "ArrowLeft") setDirection(-1, 0);
+        if (e.key === "ArrowRight") setDirection(1, 0);
+      };
+      window.addEventListener("keydown", handleEngineKeyDown);
+
+      document.getElementById("sn-up").onclick = () => setDirection(0, -1);
+      document.getElementById("sn-down").onclick = () => setDirection(0, 1);
+      document.getElementById("sn-left").onclick = () => setDirection(-1, 0);
+      document.getElementById("sn-right").onclick = () => setDirection(1, 0);
+
+      document.getElementById("play-status").textContent = "מצב: משחק פעיל";
+
+      gameIntervalId = setInterval(() => {
+        if (!alive) return;
+        dir = nextDir;
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+        if (
+          head.x < 0 || head.x >= cols ||
+          head.y < 0 || head.y >= rows ||
+          snake.some((seg) => seg.x === head.x && seg.y === head.y)
+        ) {
+          alive = false;
+          document.getElementById("play-status").textContent = "המשחק הסתיים! לחצו 'התחל מחדש'";
+          return;
+        }
+
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          setScore(currentScore + 10);
+          food = spawnFood();
+        } else {
+          snake.pop();
+        }
+
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(food.x * size + 2, food.y * size + 2, size - 4, size - 4);
+
+        snake.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? "#a78bfa" : "#7c3aed";
+          ctx.fillRect(seg.x * size + 1, seg.y * size + 1, size - 2, size - 2);
+        });
+      }, tickMs);
+    }
+
+    /* 2. התחמקות ממכשולים */
+    function startDodgeEngine(stage, speedMult) {
+      stage.innerHTML = `
+        <canvas id="dodge-canvas" class="game-canvas" width="420" height="320"></canvas>
+        <div class="touch-pad">
+          <button class="btn btn-secondary btn-sm" id="dg-left">◀ שמאלה</button>
+          <button class="btn btn-secondary btn-sm" id="dg-right">ימינה ▶</button>
+        </div>
+      `;
+      const canvas = document.getElementById("dodge-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let playerX = canvas.width / 2 - 18;
+      const playerW = 36;
+      const playerH = 22;
+      const playerY = canvas.height - 38;
+
+      let moveLeft = false;
+      let moveRight = false;
+      let obstacles = [];
+      let frame = 0;
+      let alive = true;
+
+      activeKeyDownHandler = (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); moveLeft = true; }
+        if (e.key === "ArrowRight") { e.preventDefault(); moveRight = true; }
+      };
+      activeKeyUpHandler = (e) => {
+        if (e.key === "ArrowLeft") moveLeft = false;
+        if (e.key === "ArrowRight") moveRight = false;
+      };
+      window.addEventListener("keydown", handleEngineKeyDown);
+      window.addEventListener("keyup", activeKeyUpHandler);
+
+      const leftBtn = document.getElementById("dg-left");
+      const rightBtn = document.getElementById("dg-right");
+      leftBtn.onpointerdown = () => (moveLeft = true);
+      leftBtn.onpointerup = leftBtn.onpointerleave = () => (moveLeft = false);
+      rightBtn.onpointerdown = () => (moveRight = true);
+      rightBtn.onpointerup = rightBtn.onpointerleave = () => (moveRight = false);
+
+      document.getElementById("play-status").textContent = "מצב: התחמקו מהמכשולים";
+
+      function step() {
+        if (!alive) return;
+        frame += 1;
+        if (moveLeft) playerX = Math.max(8, playerX - 5.5);
+        if (moveRight) playerX = Math.min(canvas.width - playerW - 8, playerX + 5.5);
+
+        const spawnEvery = Math.max(18, Math.round(36 / speedMult));
+        if (frame % spawnEvery === 0) {
+          const w = 34 + Math.random() * 26;
+          obstacles.push({
+            x: Math.random() * (canvas.width - w),
+            y: -24,
+            w,
+            h: 20,
+            speed: (3.2 + Math.min(4.5, currentScore * 0.04)) * speedMult
+          });
+        }
+
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#22d3ee";
+        ctx.fillRect(playerX, playerY, playerW, playerH);
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const ob = obstacles[i];
+          ob.y += ob.speed;
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
+
+          const hit =
+            playerX < ob.x + ob.w &&
+            playerX + playerW > ob.x &&
+            playerY < ob.y + ob.h &&
+            playerY + playerH > ob.y;
+
+          if (hit) {
+            alive = false;
+            document.getElementById("play-status").textContent = "התנגשת! לחצו 'התחל מחדש'";
+            return;
+          }
+
+          if (ob.y > canvas.height) {
+            obstacles.splice(i, 1);
+            setScore(currentScore + 5);
+          }
+        }
+
+        gameLoopId = requestAnimationFrame(step);
+      }
+
+      gameLoopId = requestAnimationFrame(step);
+    }
+
+    /* 3. פונג והחזרה */
+    function startPongEngine(stage, baseSpeed) {
+      stage.innerHTML = `
+        <canvas id="pong-canvas" class="game-canvas" width="420" height="320"></canvas>
+        <div class="touch-pad">
+          <button class="btn btn-secondary btn-sm" id="pg-left">◀ שמאלה</button>
+          <button class="btn btn-secondary btn-sm" id="pg-right">ימינה ▶</button>
+        </div>
+      `;
+      const canvas = document.getElementById("pong-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const paddleW = 84;
+      const paddleH = 14;
+      let paddleX = (canvas.width - paddleW) / 2;
+      const paddleY = canvas.height - 28;
+
+      let ballX = canvas.width / 2;
+      let ballY = 50;
+      const ballR = 9;
+      let vx = (Math.random() < 0.5 ? -1 : 1) * baseSpeed * 0.8;
+      let vy = baseSpeed;
+
+      let moveLeft = false;
+      let moveRight = false;
+      let alive = true;
+
+      activeKeyDownHandler = (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); moveLeft = true; }
+        if (e.key === "ArrowRight") { e.preventDefault(); moveRight = true; }
+      };
+      activeKeyUpHandler = (e) => {
+        if (e.key === "ArrowLeft") moveLeft = false;
+        if (e.key === "ArrowRight") moveRight = false;
+      };
+      window.addEventListener("keydown", handleEngineKeyDown);
+      window.addEventListener("keyup", activeKeyUpHandler);
+
+      const leftBtn = document.getElementById("pg-left");
+      const rightBtn = document.getElementById("pg-right");
+      leftBtn.onpointerdown = () => (moveLeft = true);
+      leftBtn.onpointerup = leftBtn.onpointerleave = () => (moveLeft = false);
+      rightBtn.onpointerdown = () => (moveRight = true);
+      rightBtn.onpointerup = rightBtn.onpointerleave = () => (moveRight = false);
+
+      document.getElementById("play-status").textContent = "מצב: החזירו את הכדור";
+
+      function step() {
+        if (!alive) return;
+        if (moveLeft) paddleX = Math.max(6, paddleX - 6.5);
+        if (moveRight) paddleX = Math.min(canvas.width - paddleW - 6, paddleX + 6.5);
+
+        ballX += vx;
+        ballY += vy;
+
+        if (ballX - ballR < 0) { ballX = ballR; vx = Math.abs(vx); }
+        if (ballX + ballR > canvas.width) { ballX = canvas.width - ballR; vx = -Math.abs(vx); }
+        if (ballY - ballR < 0) { ballY = ballR; vy = Math.abs(vy); }
+
+        if (
+          vy > 0 &&
+          ballY + ballR >= paddleY &&
+          ballY - ballR <= paddleY + paddleH &&
+          ballX >= paddleX &&
+          ballX <= paddleX + paddleW
+        ) {
+          vy = -Math.abs(vy) * 1.04;
+          const hitOffset = (ballX - (paddleX + paddleW / 2)) / (paddleW / 2);
+          vx = hitOffset * (baseSpeed + 1.5);
+          setScore(currentScore + 10);
+        }
+
+        if (ballY - ballR > canvas.height) {
+          alive = false;
+          document.getElementById("play-status").textContent = "הכדור נפל! לחצו 'התחל מחדש'";
+          return;
+        }
+
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#a78bfa";
+        ctx.fillRect(paddleX, paddleY, paddleW, paddleH);
+
+        ctx.beginPath();
+        ctx.arc(ballX, ballY, ballR, 0, Math.PI * 2);
+        ctx.fillStyle = "#22d3ee";
+        ctx.fill();
+
+        gameLoopId = requestAnimationFrame(step);
+      }
+
+      gameLoopId = requestAnimationFrame(step);
+    }
+
+    /* 4. פגיעה במטרות */
+    function startAimEngine(stage, radius) {
+      stage.innerHTML = `<canvas id="aim-canvas" class="game-canvas" width="420" height="320"></canvas>`;
+      const canvas = document.getElementById("aim-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let timeLeft = 20;
+      let active = true;
+      let target = { x: 210, y: 160, r: radius };
+
+      function moveTarget() {
+        target.x = radius + 16 + Math.random() * (canvas.width - (radius + 16) * 2);
+        target.y = radius + 16 + Math.random() * (canvas.height - (radius + 16) * 2);
+      }
+
+      function draw() {
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#7c3aed";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#22d3ee";
+        ctx.stroke();
+      }
+
+      canvas.onpointerdown = (e) => {
+        if (!active) return;
+        const rect = canvas.getBoundingClientRect();
+        const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+        const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+        if (Math.hypot(px - target.x, py - target.y) <= target.r + 6) {
+          setScore(currentScore + 10);
+          moveTarget();
+          draw();
+        }
+      };
+
+      document.getElementById("play-status").textContent = `זמן נותר: ${timeLeft} שנ׳`;
+      draw();
+
+      gameIntervalId = setInterval(() => {
+        timeLeft -= 1;
+        document.getElementById("play-status").textContent = `זמן נותר: ${timeLeft} שנ׳`;
+        if (timeLeft <= 0) {
+          active = false;
+          clearInterval(gameIntervalId);
+          document.getElementById("play-status").textContent = `נגמר הזמן! צברת ${currentScore} נק׳`;
+        }
+      }, 1000);
+    }
+
+    /* 5. איקס-עיגול */
+    function startTicTacToeEngine(stage) {
+      let board = Array(9).fill(null);
+      let gameOver = false;
+
+      const wins = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+
+      function checkWinner(b) {
+        for (const [a, c, d] of wins) {
+          if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+        }
+        return b.every(Boolean) ? "draw" : null;
+      }
+
+      function renderBoard() {
+        stage.innerHTML = `<div class="ttt-board" id="ttt-grid"></div>`;
+        const grid = document.getElementById("ttt-grid");
+        board.forEach((cell, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "ttt-cell";
+          btn.textContent = cell || "";
+          btn.disabled = Boolean(cell) || gameOver;
+          btn.onclick = () => {
+            if (board[idx] || gameOver) return;
+            board[idx] = "X";
+            let res = checkWinner(board);
+            if (!res) {
+              const empty = board.map((v, i) => (v ? null : i)).filter((v) => v !== null);
+              if (empty.length > 0) {
+                const aiPick = empty[Math.floor(Math.random() * empty.length)];
+                board[aiPick] = "O";
+                res = checkWinner(board);
+              }
+            }
+            if (res === "X") {
+              gameOver = true;
+              setScore(currentScore + 25);
+              document.getElementById("play-status").textContent = "ניצחת! (+25 נק׳)";
+            } else if (res === "O") {
+              gameOver = true;
+              document.getElementById("play-status").textContent = "המחשב ניצח. נסו שוב!";
+            } else if (res === "draw") {
+              gameOver = true;
+              setScore(currentScore + 5);
+              document.getElementById("play-status").textContent = "תיקו! (+5 נק׳)";
+            }
+            renderBoard();
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      document.getElementById("play-status").textContent = "תורך (X)";
+      renderBoard();
+    }
+
+    /* 6. זיכרון קלפים */
+    function startMemoryEngine(stage) {
+      const icons = ["⚡", "🚀", "💎", "🔥", "🎯", "👑"];
+      const deck = [...icons, ...icons]
+        .map((sym, idx) => ({ id: idx, sym, revealed: false, matched: false }))
+        .sort(() => Math.random() - 0.5);
+
+      let firstIdx = null;
+      let lockBoard = false;
+
+      function renderDeck() {
+        stage.innerHTML = `<div class="memory-grid" id="mem-grid"></div>`;
+        const grid = document.getElementById("mem-grid");
+        deck.forEach((card, i) => {
+          const btn = document.createElement("button");
+          btn.className = `memory-card ${card.revealed ? "revealed" : ""} ${card.matched ? "matched" : ""}`;
+          btn.textContent = card.revealed || card.matched ? card.sym : "？";
+          btn.onclick = () => {
+            if (lockBoard || card.revealed || card.matched) return;
+            card.revealed = true;
+            renderDeck();
+
+            if (firstIdx === null) {
+              firstIdx = i;
+            } else {
+              const prev = deck[firstIdx];
+              lockBoard = true;
+              if (prev.sym === card.sym) {
+                prev.matched = true;
+                card.matched = true;
+                setScore(currentScore + 20);
+                firstIdx = null;
+                lockBoard = false;
+                if (deck.every((c) => c.matched)) {
+                  document.getElementById("play-status").textContent = "כל הזוגות נמצאו! ניצחון!";
+                }
+                renderDeck();
+              } else {
+                gameTimeoutId = setTimeout(() => {
+                  prev.revealed = false;
+                  card.revealed = false;
+                  firstIdx = null;
+                  lockBoard = false;
+                  renderDeck();
+                }, 650);
+              }
+            }
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      document.getElementById("play-status").textContent = "מצאו את כל 6 הזוגות";
+      renderDeck();
+    }
+
+    /* 7. זמן תגובה */
+    function startReactionEngine(stage) {
+      let state = "waiting"; // waiting | ready | done
+      let greenAt = 0;
+
+      stage.innerHTML = `
+        <div id="rx-box" class="reaction-box" style="background: rgba(239, 68, 68, 0.22); color: #fca5a5;">
+          חכו לאור הירוק...
+        </div>
+      `;
+      const box = document.getElementById("rx-box");
+      document.getElementById("play-status").textContent = "מצב: ממתין לאות";
+
+      const delay = 1200 + Math.random() * 2400;
+      gameTimeoutId = setTimeout(() => {
+        state = "ready";
+        greenAt = performance.now();
+        box.style.background = "rgba(16, 185, 129, 0.28)";
+        box.style.color = "#6ee7b7";
+        box.textContent = "עכשיו! לחצו מהר!";
+        document.getElementById("play-status").textContent = "מצב: לחצו עכשיו!";
+      }, delay);
+
+      box.onclick = () => {
+        if (state === "waiting") {
+          clearTimeout(gameTimeoutId);
+          state = "done";
+          box.style.background = "rgba(245, 158, 11, 0.22)";
+          box.style.color = "#fcd34d";
+          box.textContent = "לחצתם מוקדם מדי! לחצו 'התחל מחדש'";
+          document.getElementById("play-status").textContent = "פסילה מוקדמת";
+        } else if (state === "ready") {
+          const ms = Math.round(performance.now() - greenAt);
+          const pts = Math.max(10, 500 - ms);
+          state = "done";
+          setScore(currentScore + pts);
+          box.style.background = "rgba(124, 58, 237, 0.25)";
+          box.style.color = "#ddd6fe";
+          box.textContent = `זמן תגובה: ${ms}ms (+${pts} נק׳)`;
+          document.getElementById("play-status").textContent = `תגובה: ${ms}ms`;
+        }
+      };
+    }
+
+    document.getElementById("category-filters").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.category;
+      renderGames();
+    });
+
+    document.getElementById("game-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    /* --- משחק סימולטור חנות גיימינג --- */
+    const STORAGE_KEY = "gamezone_shop_sim_v1";
+
+    const CATALOG = [
+      { id: "controller", name: "בקר גיימינג אלחוטי", emoji: "🎮", cost: 140, sell: 240, repGain: 2 },
+      { id: "headset", name: "אוזניות סראונד RGB", emoji: "🎧", cost: 180, sell: 310, repGain: 3 },
+      { id: "keyboard", name: "מקלדת מכנית קומפקטית", emoji: "⌨️", cost: 220, sell: 380, repGain: 4 },
+      { id: "console", name: "קונסולת הדור הבא", emoji: "🕹️", cost: 900, sell: 1350, repGain: 8 }
+    ];
+
+    const CUSTOMER_NAMES = ["נועה", "איתי", "מאיה", "דניאל", "עומר", "תמר", "יונתן", "ליאן"];
+
+    function createInitialSimState() {
+      return {
+        cash: 1500,
+        rep: 10,
+        day: 1,
+        salesCount: 0,
+        maxCustomers: 3,
+        priceBonus: 0,
+        stock: {
+          controller: 4,
+          headset: 3,
+          keyboard: 2,
+          console: 1
+        },
+        upgrades: {
+          moreCustomers: false,
+          proDisplay: false
+        },
+        customers: [],
+        logs: ["ברוכים הבאים לחנות הגיימינג! הזמינו מלאי ומכרו ללקוחות כדי להרוויח."]
+      };
+    }
+
+    let sim = loadSimState();
+
+    function loadSimState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.cash === "number") return parsed;
+        }
+      } catch (_) {}
+      const initial = createInitialSimState();
+      initial.customers = [makeCustomer(), makeCustomer()];
+      return initial;
+    }
+
+    function saveSimState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sim));
+      } catch (_) {}
+    }
+
+    function addLog(msg) {
+      sim.logs.unshift(msg);
+      if (sim.logs.length > 25) sim.logs.pop();
+    }
+
+    function makeCustomer() {
+      const name = CUSTOMER_NAMES[Math.floor(Math.random() * CUSTOMER_NAMES.length)];
+      const item = CATALOG[Math.floor(Math.random() * CATALOG.length)];
+      const qty = item.id === "console" ? 1 : Math.random() < 0.35 ? 2 : 1;
+      const unitPrice = Math.round(item.sell * (1 + sim.priceBonus));
+      return {
+        uid: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        name,
+        itemId: item.id,
+        itemName: item.name,
+        emoji: item.emoji,
+        qty,
+        totalPrice: unitPrice * qty,
+        repGain: item.repGain * qty
+      };
+    }
+
+    function spawnCustomer(manual = false) {
+      if (sim.customers.length >= sim.maxCustomers) {
+        if (manual) {
+          addLog(`החנות מלאה (מקסימום ${sim.maxCustomers} לקוחות ממתינים). טפלו בלקוחות הקיימים קודם!`);
+          renderSim();
+        }
+        return;
+      }
+      const c = makeCustomer();
+      sim.customers.push(c);
+      if (manual) {
+        addLog(`${c.name} נכנס לחנות ומחפש ${c.qty}× ${c.itemName}.`);
+      }
+      saveSimState();
+      renderSim();
+    }
+
+    function buyStock(itemId, qty = 2) {
+      const item = CATALOG.find((x) => x.id === itemId);
+      if (!item) return;
+      const totalCost = item.cost * qty;
+      if (sim.cash < totalCost) {
+        addLog(`אין מספיק כסף בקופה להזמנת ${qty}× ${item.name} (נדרש ₪${totalCost}).`);
+        renderSim();
+        return;
+      }
+      sim.cash -= totalCost;
+      sim.stock[itemId] = (sim.stock[itemId] || 0) + qty;
+      addLog(`הזמנת ${qty}× ${item.name} בעלות ₪${totalCost}.`);
+      saveSimState();
+      renderSim();
+    }
+
+    function serveCustomer(uid) {
+      const idx = sim.customers.findIndex((c) => c.uid === uid);
+      if (idx === -1) return;
+      const cust = sim.customers[idx];
+      const available = sim.stock[cust.itemId] || 0;
+
+      if (available < cust.qty) {
+        addLog(`חסר מלאי עבור ${cust.name} (יש ${available}, צריך ${cust.qty}× ${cust.itemName}).`);
+        renderSim();
+        return;
+      }
+
+      sim.stock[cust.itemId] -= cust.qty;
+      sim.cash += cust.totalPrice;
+      sim.rep += cust.repGain;
+      sim.salesCount += 1;
+      sim.customers.splice(idx, 1);
+
+      if (sim.salesCount % 4 === 0) {
+        sim.day += 1;
+        addLog(`🎉 יום עסקים ${sim.day} התחיל!`);
+      }
+
+      addLog(`מכרת ל${cust.name} (${cust.qty}× ${cust.itemName}) תמורת ₪${cust.totalPrice} (+${cust.repGain} מוניטין).`);
+
+      if (sim.customers.length === 0) {
+        sim.customers.push(makeCustomer());
+      }
+
+      saveSimState();
+      renderSim();
+    }
+
+    function dismissCustomer(uid) {
+      const idx = sim.customers.findIndex((c) => c.uid === uid);
+      if (idx === -1) return;
+      const cust = sim.customers[idx];
+      sim.customers.splice(idx, 1);
+      sim.rep = Math.max(0, sim.rep - 1);
+      addLog(`${cust.name} עזב את החנות ללא קנייה (-1 מוניטין).`);
+      saveSimState();
+      renderSim();
+    }
+
+    function buyUpgrade(upgradeKey) {
+      if (upgradeKey === "moreCustomers") {
+        const cost = 800;
+        if (sim.upgrades.moreCustomers || sim.cash < cost) return;
+        sim.cash -= cost;
+        sim.upgrades.moreCustomers = true;
+        sim.maxCustomers = 5;
+        addLog("שדרוג נרכש: עמדות לקוחות הורחבו ל-5 לקוחות בו-זמנית!");
+      } else if (upgradeKey === "proDisplay") {
+        const cost = 1100;
+        if (sim.upgrades.proDisplay || sim.cash < cost) return;
+        sim.cash -= cost;
+        sim.upgrades.proDisplay = true;
+        sim.priceBonus = 0.15;
+        sim.customers = sim.customers.map((c) => {
+          const item = CATALOG.find((x) => x.id === c.itemId);
+          const unitPrice = Math.round(item.sell * (1 + sim.priceBonus));
+          return { ...c, totalPrice: unitPrice * c.qty };
+        });
+        addLog("שדרוג נרכש: תצוגת פרימיום — מחירי המכירה עלו ב-15%!");
+      }
+      saveSimState();
+      renderSim();
+    }
+
+    function resetShopGame() {
+      sim = createInitialSimState();
+      sim.customers = [makeCustomer(), makeCustomer()];
+      saveSimState();
+      renderSim();
+    }
+
+    function renderSim() {
+      document.getElementById("sim-cash").textContent = `₪${sim.cash.toLocaleString("he-IL")}`;
+      document.getElementById("sim-rep").textContent = `★ ${sim.rep}`;
+      document.getElementById("sim-day").textContent = sim.day;
+      document.getElementById("sim-sales").textContent = sim.salesCount;
+      document.getElementById("sim-cap-info").textContent = `${sim.customers.length}/${sim.maxCustomers} בחנות`;
+
+      const custContainer = document.getElementById("customers-list");
+      if (sim.customers.length === 0) {
+        custContainer.innerHTML = `<p style="color: var(--muted);">אין לקוחות כרגע. לחצו על "+ זמן לקוח".</p>`;
+      } else {
+        custContainer.innerHTML = sim.customers
+          .map((c) => {
+            const stockCount = sim.stock[c.itemId] || 0;
+            const hasStock = stockCount >= c.qty;
+            return `
+              <div class="customer-card">
+                <div class="customer-info">
+                  <strong>${c.emoji} ${c.name}</strong>
+                  <span>מבקש: <strong>${c.qty}× ${c.itemName}</strong> (במלאי: ${stockCount})</span><br />
+                  <span style="color: #34d399; font-weight: 700;">תשלום: ₪${c.totalPrice}</span>
+                  <span style="color: #fbbf24;"> • +${c.repGain} מוניטין</span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-success btn-sm" ${hasStock ? "" : "disabled"} onclick="serveCustomer('${c.uid}')">
+                    ${hasStock ? "מכור" : "חסר מלאי"}
+                  </button>
+                  <button class="btn btn-secondary btn-sm" onclick="dismissCustomer('${c.uid}')">דחה</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const invContainer = document.getElementById("inventory-list");
+      invContainer.innerHTML = CATALOG.map((item) => {
+        const count = sim.stock[item.id] || 0;
+        const badgeClass = count === 0 ? "out" : count <= 2 ? "low" : "";
+        const badgeText = count === 0 ? "אזל המלאי" : `במלאי: ${count}`;
+        const packQty = item.id === "console" ? 1 : 2;
+        const packCost = item.cost * packQty;
+        return `
+          <div class="stock-item">
+            <div>
+              <div class="stock-title">${item.emoji} ${item.name}</div>
+              <div class="stock-sub">עלות יחידה: ₪${item.cost} • מכירה משוערת: ₪${Math.round(item.sell * (1 + sim.priceBonus))}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="stock-badge ${badgeClass}">${badgeText}</span>
+              <button class="btn btn-primary btn-sm" ${sim.cash < packCost ? "disabled" : ""} onclick="buyStock('${item.id}', ${packQty})">
+                הזמן ${packQty} (₪${packCost})
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const upgContainer = document.getElementById("upgrades-list");
+      upgContainer.innerHTML = `
+        <div class="upgrade-item">
+          <div>
+            <div class="stock-title">🪑 הרחבת עמדות לקוחות</div>
+            <div class="stock-sub">מגדיל קיבולת לקוחות ממתינים מ-3 ל-5</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" ${sim.upgrades.moreCustomers || sim.cash < 800 ? "disabled" : ""} onclick="buyUpgrade('moreCustomers')">
+            ${sim.upgrades.moreCustomers ? "נרכש ✓" : "קנה (₪800)"}
+          </button>
+        </div>
+        <div class="upgrade-item">
+          <div>
+            <div class="stock-title">✨ תצוגת פרימיום (+15% מחיר)</div>
+            <div class="stock-sub">מעלה את מחיר המכירה של כל המוצרים ב-15%</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" ${sim.upgrades.proDisplay || sim.cash < 1100 ? "disabled" : ""} onclick="buyUpgrade('proDisplay')">
+            ${sim.upgrades.proDisplay ? "נרכש ✓" : "קנה (₪1,100)"}
+          </button>
+        </div>
+      `;
+
+      const logContainer = document.getElementById("sim-log");
+      logContainer.innerHTML = sim.logs.map((line) => `<p>${line}</p>`).join("");
+    }
+
+    setInterval(() => {
+      const gamesPageActive = document.getElementById("page-games").classList.contains("active");
+      if (gamesPageActive && sim.customers.length < sim.maxCustomers) {
+        spawnCustomer(false);
+      }
+    }, 9000);
+
+    /* --- טופס צור קשר --- */
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const statusEl = document.getElementById("form-status");
+      statusEl.style.display = "block";
+      statusEl.textContent = `תודה ${name}! ההודעה נשלחה בהצלחה ונחזור אליך בהקדם.`;
+      e.target.reset();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderGames();
+    renderSim();
+  </script>
+</body>
+</html>
